@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Repair Compass" />
+  <title>Aaron/Riley Repair Compass</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Aaron / Riley evidence window</p>
+      <h1>Repair Compass</h1>
+      <p class="subhead">A phone-first decision tool for disappointment, triggers, boundaries and when to talk.</p>
+    </div>
+    <button id="newEntryBtn" class="ghost small" type="button">New</button>
+  </header>
+
+  <nav class="tabs" aria-label="App sections">
+    <button class="tab active" data-tab="triage" type="button">Triage</button>
+    <button class="tab" data-tab="logs" type="button">Logs</button>
+    <button class="tab" data-tab="patterns" type="button">Patterns</button>
+    <button class="tab" data-tab="protocol" type="button">Protocol</button>
+  </nav>
+
+  <main>
+    <section id="triage" class="panel active">
+      <div class="card hero">
+        <h2>Not every disappointment is a demand. Not every trigger is truth.</h2>
+        <p>This app separates the present-day issue from the nervous-system story, then decides whether Aaron should discuss it now, discuss it later, take it to support, or process it privately first.</p>
+      </div>
+
+      <form id="triageForm" class="stack">
+        <input id="entryId" type="hidden" />
+
+        <div class="card">
+          <div class="cardHead">
+            <span class="step">1</span>
+            <div>
+              <h3>Fact map</h3>
+              <p>Facts only. No prosecution. No mind-reading.</p>
+            </div>
+          </div>
+
+          <label>
+            What happened?
+            <textarea id="eventFact" required placeholder="Example: Riley said she would call in the morning. I didn’t hear from her. Later she said she was on a work call."></textarea>
+          </label>
+
+          <label>
+            What was actually agreed, not assumed?
+            <select id="agreementType">
+              <option value="none">No clear agreement / mostly expectation</option>
+              <option value="soft">Soft expectation: we loosely said we might talk</option>
+              <option value="clear">Clear agreement: time, action or follow-through was named</option>
+              <option value="boundary">Boundary agreement: space, contact, home, kids or safety</option>
+              <option value="practical">Practical agreement: timing, logistics, money, children, apartment, treatment</option>
+              <option value="safety">Safety agreement: escalation, sobriety, police protocol, physical/emotional safety</option>
+            </select>
+          </label>
+
+          <label>
+            Present-day impact
+            <select id="impactType">
+              <option value="emotional_only">Mainly emotional disappointment</option>
+              <option value="minor_practical">Minor practical inconvenience</option>
+              <option value="today_logistics">Needs same-day clarity</option>
+              <option value="children_home">Affects children, home access, pick-up, school, house, apartment</option>
+              <option value="recovery_safety">Affects recovery, safety, medication, treatment, sobriety, legal/police protocol</option>
+            </select>
+          </label>
+
+          <label>
+            Is this isolated or a pattern?
+            <select id="patternType">
+              <option value="isolated">Isolated / first time / not enough data</option>
+              <option value="second">Second similar instance</option>
+              <option value="repeated">Repeated pattern across several instances</option>
+              <option value="chronic">Chronic pattern affecting trust or mutuality</option>
+            </select>
+          </label>
+
+          <label>
+            What did Riley actually do afterwards?
+            <select id="rileyResponse">
+              <option value="unknown">Unknown / no response yet</option>
+              <option value="explained">Explained what happened</option>
+              <option value="apologised">Apologised or acknowledged it</option>
+              <option value="dismissed">Dismissed, blamed or ignored the impact</option>
+              <option value="repaired">Repaired clearly and practically</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <span class="step">2</span>
+            <div>
+              <h3>Aaron’s nervous-system map</h3>
+              <p>This is the part that stops disappointment turning into pursuit.</p>
+            </div>
+          </div>
+
+          <div class="sliders">
+            <label>
+              Activation
+              <input id="activation" type="range" min="0" max="10" value="5" />
+              <output id="activationOut">5</output>
+            </label>
+            <label>
+              Urge to message Riley now
+              <input id="urge" type="range" min="0" max="10" value="5" />
+              <output id="urgeOut">5</output>
+            </label>
+            <label>
+              Abandonment / not-important story
+              <input id="abandonment" type="range" min="0" max="10" value="5" />
+              <output id="abandonmentOut">5</output>
+            </label>
+            <label>
+              Fairness / double-standard charge
+              <input id="fairness" type="range" min="0" max="10" value="5" />
+              <output id="fairnessOut">5</output>
+            </label>
+          </div>
+
+          <label>
+            Body signal
+            <select id="bodySignal">
+              <option value="tight chest">Tight chest</option>
+              <option value="stomach drop">Stomach drop</option>
+              <option value="racing thoughts">Racing thoughts</option>
+              <option value="heat / anger">Heat / anger</option>
+              <option value="restless energy">Restless energy</option>
+              <option value="shutdown / numb">Shutdown / numb</option>
+              <option value="shame collapse">Shame collapse</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Which old story switched on?</legend>
+            <label class="check"><input type="checkbox" id="storyNotImportant" /> I’m not important enough</label>
+            <label class="check"><input type="checkbox" id="storyRejected" /> She is pulling away / I’m losing her</label>
+            <label class="check"><input type="checkbox" id="storyUnfair" /> I’m doing my part but it isn’t mutual</label>
+            <label class="check"><input type="checkbox" id="storySilenced" /> I’m not allowed to have needs or disappointment</label>
+            <label class="check"><input type="checkbox" id="storyCaseBuilding" /> I want to prove the inconsistency</label>
+            <label class="check"><input type="checkbox" id="storyUrgentRelief" /> I need relief right now</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Risk amplifiers right now</legend>
+            <label class="check"><input type="checkbox" id="riskNight" /> Night-time / alone / apartment silence</label>
+            <label class="check"><input type="checkbox" id="riskSleep" /> Poor sleep, hunger, medication shift or physical stress</label>
+            <label class="check"><input type="checkbox" id="riskRecovery" /> Recovery risk: craving, shame spiral, treatment discharge stress</label>
+            <label class="check"><input type="checkbox" id="riskFlooding" /> Urge to send multiple messages or explain everything</label>
+            <label class="check"><input type="checkbox" id="riskChildren" /> Children/home fear is involved</label>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <span class="step">3</span>
+            <div>
+              <h3>Need and Riley-lens</h3>
+              <p>The point is not to erase Aaron’s need. It is to make it discussable without making Riley responsible for regulation.</p>
+            </div>
+          </div>
+
+          <label>
+            What do you need first?
+            <select id="needType">
+              <option value="regulation">Regulation: I need to settle before contact</option>
+              <option value="information">Information: I need one practical answer</option>
+              <option value="connection">Connection: I miss her / want warmth</option>
+              <option value="repair">Repair: something felt hurtful and needs repair</option>
+              <option value="mutuality">Mutuality: I need a fairer expectation over time</option>
+              <option value="boundary_clarity">Boundary clarity: I need to understand the rule</option>
+              <option value="logistics">Logistics: kids/home/apartment/treatment/money</option>
+              <option value="support">Support: this belongs with therapist/ward/support first</option>
+            </select>
+          </label>
+
+          <label>
+            Riley’s likely load in this moment
+            <select id="rileyLoad">
+              <option value="unknown">Unknown</option>
+              <option value="work_kids">Work / children / household load</option>
+              <option value="safety_space">Safety and space boundary active</option>
+              <option value="open_present">She has been open and present recently</option>
+              <option value="shut_down">She seems shut down or overwhelmed</option>
+            </select>
+          </label>
+
+          <label>
+            If you discuss this, what are you actually asking for?
+            <select id="askType">
+              <option value="none">Nothing actionable — I mainly want her to understand my feeling</option>
+              <option value="one_answer">One practical answer</option>
+              <option value="clarify_expectation">Clarify what we should expect next time</option>
+              <option value="repair_acknowledgment">Acknowledge impact / repair</option>
+              <option value="change_behavior">A change in her behaviour</option>
+              <option value="reassurance">Reassurance that I still matter</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Regulation completed before sending anything</legend>
+            <label class="check"><input type="checkbox" id="regBreathing" /> 10 slow breaths or grounding</label>
+            <label class="check"><input type="checkbox" id="regJournal" /> Wrote the uncensored version privately</label>
+            <label class="check"><input type="checkbox" id="regWait" /> Waited at least 20 minutes</label>
+            <label class="check"><input type="checkbox" id="regSupport" /> Took it to support / therapist / ward / trusted person</label>
+            <label class="check"><input type="checkbox" id="regOneMessage" /> If messaging, I can keep it to one clean message</label>
+          </fieldset>
+
+          <label>
+            Draft message you feel like sending, if any
+            <textarea id="draftMessage" placeholder="Paste the raw version here. The app will check pressure, length, stacking, accusation and reassurance-seeking risk."></textarea>
+          </label>
+
+          <label>
+            Private processing notes
+            <textarea id="privateNotes" placeholder="Old wound / present fact / adult response. Example: Old wound: not chosen. Present fact: she was on a work call. Adult response: I can wait and reassess."></textarea>
+          </label>
+        </div>
+
+        <div class="stickyActions">
+          <button id="assessBtn" class="primary" type="button">Assess decision</button>
+          <button class="secondary" type="submit">Save log</button>
+        </div>
+
+        <section id="decisionBox" class="decision hidden" aria-live="polite"></section>
+      </form>
+    </section>
+
+    <section id="logs" class="panel">
+      <div class="card controls">
+        <h2>Incident records</h2>
+        <p>Use this as a self-regulation record, not a case file against Riley. The question is: what pattern is Aaron changing?</p>
+        <input id="searchLogs" type="search" placeholder="Search logs, stories, needs, outcomes..." />
+        <div class="buttonRow">
+          <select id="filterDecision">
+            <option value="all">All decisions</option>
+            <option value="Discuss now — clean and practical">Discuss now</option>
+            <option value="Discuss later — 24 hour hold">Discuss later</option>
+            <option value="Process internally first">Process internally</option>
+            <option value="Take to support first">Take to support</option>
+            <option value="Log as data — do not raise yet">Log as data</option>
+          </select>
+          <button id="printBtn" class="secondary" type="button">Print / PDF</button>
+          <button id="exportBtn" class="secondary" type="button">Export JSON</button>
+          <label class="importBtn secondary" for="importFile">Import JSON</label>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+      </div>
+      <div id="dailyIndex" class="dailyIndex"></div>
+      <div id="logList" class="logList"></div>
+    </section>
+
+    <section id="patterns" class="panel">
+      <div class="card">
+        <h2>Pattern readout</h2>
+        <p>This section converts incidents into evidence: what triggers Aaron, what is genuinely repeated, and whether regulation is improving.</p>
+      </div>
+      <div id="statsGrid" class="statsGrid"></div>
+      <div id="insightList" class="stack"></div>
+    </section>
+
+    <section id="protocol" class="panel">
+      <div class="card">
+        <h2>The decision protocol</h2>
+        <p>The app uses a structured model rather than mood: explicit agreement, practical impact, repetition, activation, attachment story, pressure risk, regulation completed, and Riley’s likely capacity.</p>
+      </div>
+      <div class="card protocolCard">
+        <h3>Hard rule</h3>
+        <p>If activation or urge to message is above 6/10, Aaron does not send an emotional message to Riley. Practical logistics can still be sent, but only as one factual message.</p>
+      </div>
+      <div class="card protocolCard">
+        <h3>Valid disappointment is allowed</h3>
+        <p>Aaron does not have to pretend missed follow-through feels fine. The issue is whether the disappointment belongs in a same-day conversation with Riley, a later mutuality conversation, a therapist/support conversation, or private processing.</p>
+      </div>
+      <div class="card protocolCard">
+        <h3>Riley-lens</h3>
+        <p>Riley’s boundaries are currently weighted toward safety, space and reduced pressure. Missing a call or being late may feel to Aaron like relational failure, while Riley may experience it as capacity overload. The app treats this difference as data, not proof.</p>
+      </div>
+      <div class="card protocolCard">
+        <h3>Aaron-lens</h3>
+        <p>Aaron’s system can convert inconsistency into abandonment, unfairness and urgency. The repair move is not suppression; it is metabolising the first wave before deciding whether the adult relationship needs a conversation.</p>
+      </div>
+      <div class="card protocolCard">
+        <h3>Message standard</h3>
+        <p>One issue. One message. No stacking. No trial transcript. No demand for immediate reassurance. A clean message names the fact, the need, and the absence of pressure.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="logTemplate">
+    <article class="logCard card">
+      <div class="logTop">
+        <div>
+          <p class="meta"></p>
+          <h3></h3>
+        </div>
+        <span class="scoreBadge"></span>
+      </div>
+      <p class="fact"></p>
+      <div class="scoreBars"></div>
+      <dl></dl>
+      <div class="buttonRow noPrint">
+        <button class="secondary edit" type="button">Edit</button>
+        <button class="ghost delete" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
